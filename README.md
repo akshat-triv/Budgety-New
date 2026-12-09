@@ -2,7 +2,7 @@
 
 Personal finance web app for tracking income and expenses, maintaining current / savings / investments balances, and viewing spending analytics.
 
-**Live app:** [https://akshat-triv.github.io/Budgety-New/](https://akshat-triv.github.io/Budgety-New/)
+**Live app:** [https://wealthtracker.akshattrivedi.dev/](https://wealthtracker.akshattrivedi.dev/)
 
 ## Features
 
@@ -40,7 +40,7 @@ Dev server runs on [http://localhost:3000](http://localhost:3000).
 
 ## Deployment
 
-Built and published to GitHub Pages on push to `main` (base path `/Budgety-New/`). See `.github/workflows/deploy.yml`.
+Built and published on push to `main` (base path `/`, live at https://wealthtracker.akshattrivedi.dev/). See `.github/workflows/deploy.yml`.
 
 ## Docs
 

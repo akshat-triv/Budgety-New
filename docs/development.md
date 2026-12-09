@@ -54,7 +54,7 @@ Auth session persistence is entirely client-side (`localStorage`). Clearing site
 - Workflow: `.github/workflows/deploy.yml` on push to `main`.
 - Build artifact: `./dist`.
 - Host: GitHub Pages via `peaceiris/actions-gh-pages`.
-- Production asset base: `/Budgety-New/` when `NODE_ENV === 'production'`.
+- Production asset base: `/` (live at https://wealthtracker.akshattrivedi.dev/).
 
 Because of hash history (`#/…`), deep links work without Pages SPA fallbacks.
 

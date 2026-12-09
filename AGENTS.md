@@ -8,7 +8,7 @@ Guidance for AI agents and contributors working in this repository.
 
 Stack: **Vue 3** (Composition API + `<script setup>`), **TypeScript**, **Vite**, **Pinia**, **Vue Router**, **Supabase** (auth + Postgres), **Chart.js** / **vue-chartjs**, **VueUse**, **Sass/SCSS**.
 
-Deployed to **GitHub Pages** via Actions (`base` path `/Budgety-New/` in production).
+Deployed via Actions to **https://wealthtracker.akshattrivedi.dev/** (`base` path `/` in production).
 
 ## Existing functionality
 
@@ -78,7 +78,7 @@ npm run test:unit
 - Match existing Composition API + Pinia + controller layering.
 - Reuse `TxtNumInput`, `SelectInput`, `DateInput`, `CommonButton`, `CommonInputWrapper`.
 - Keep secrets out of new code: prefer `import.meta.env` for Supabase URL/key (see docs); do not paste new credentials into the repo.
-- Preserve hash routing and production `base` (`/Budgety-New/`) unless deployment is intentionally changed.
+- Preserve hash routing and production `base` (`/`) unless deployment is intentionally changed.
 
 **Don't**
 

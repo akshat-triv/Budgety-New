@@ -15,7 +15,7 @@ Wealth Tracker is a client-rendered SPA. There is no custom backend: the browser
 
 ## Routing
 
-Router uses **`createWebHashHistory`** so GitHub Pages works without server rewrite rules. Production Vite `base` is `/Budgety-New/`.
+Router uses **`createWebHashHistory`** so static hosting works without server rewrite rules. Production Vite `base` is `/` (https://wealthtracker.akshattrivedi.dev/).
 
 | Name | Path | Component |
 | --- | --- | --- |
