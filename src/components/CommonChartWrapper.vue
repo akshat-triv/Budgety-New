@@ -82,14 +82,15 @@ const toDate = computed({
 <style lang="scss" scoped>
 .common-chart {
   &-wrapper {
-    border: 1px solid var(--vt-c-divider-light-1);
+    border: 1px solid var(--vt-c-divider);
     border-radius: 0.4rem;
     padding-bottom: 1.2rem;
+    background: var(--vt-c-bg-soft);
   }
 
   &-header {
     padding: 0.8rem 1.2rem;
-    background: var(--vt-c-bg-soft);
+    background: var(--vt-c-bg-mute);
     margin-bottom: 1.2rem;
   }
 

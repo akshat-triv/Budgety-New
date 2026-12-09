@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { Pie } from 'vue-chartjs';
 import { Chart as ChartJS, Title, Tooltip, Legend, ArcElement } from 'chart.js';
-
-import { computed } from 'vue';
+import { useDark } from '@vueuse/core';
+import { computed, nextTick, ref, watch } from 'vue';
 
 ChartJS.register(Title, Tooltip, Legend, ArcElement);
 
@@ -13,6 +13,19 @@ type PieChartProps = {
 };
 
 const props = defineProps<PieChartProps>();
+
+const isDark = useDark();
+const chartTextColor = ref('#6b7380');
+
+const syncChartTheme = async () => {
+  await nextTick();
+  chartTextColor.value =
+    getComputedStyle(document.documentElement)
+      .getPropertyValue('--vt-c-text-2')
+      .trim() || '#6b7380';
+};
+
+watch(isDark, syncChartTheme, { immediate: true });
 
 const data = computed(() => {
   return {
@@ -35,14 +48,23 @@ const data = computed(() => {
     ],
   };
 });
+
+const chartOptions = computed(() => ({
+  responsive: false,
+  maintainAspectRatio: true,
+  plugins: {
+    legend: {
+      labels: {
+        color: chartTextColor.value,
+      },
+    },
+  },
+}));
 </script>
 
 <template>
   <div class="chart-wrapper">
-    <Pie
-      :options="{ responsive: false, maintainAspectRatio: true }"
-      :data="data"
-    />
+    <Pie :options="chartOptions" :data="data" :key="chartTextColor" />
     <span v-if="!props.data.length" class="no-data-message">
       No data available
     </span>

@@ -122,23 +122,26 @@ const formattedDate = computed(() => {
   width: 100%;
   padding: 2rem 2.4rem;
   border-radius: 0.8rem;
-  background-color: var(--vt-c-bg);
+  background-color: var(--vt-c-bg-soft);
+  border: 1px solid var(--vt-c-divider);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+  box-shadow: var(--vt-shadow-2);
 
   &-type {
-    color: var(--vt-c-bg);
+    color: var(--vt-c-brand-contrast);
     padding: 1.2rem 1.6rem;
     border-radius: 5rem;
 
     &.credited {
-      background: var(--vt-c-green);
+      background: var(--vt-c-success);
+      color: var(--vt-c-bg);
     }
 
     &.debited {
-      background: var(--vt-c-red);
+      background: var(--vt-c-danger);
+      color: var(--vt-c-bg);
     }
   }
 
@@ -147,7 +150,7 @@ const formattedDate = computed(() => {
     height: 100%;
 
     &-wrapper {
-      background: var(--vt-c-bg-soft);
+      background: var(--vt-c-bg-mute);
       display: flex;
       justify-content: center;
       align-items: center;

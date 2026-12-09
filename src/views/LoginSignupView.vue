@@ -249,11 +249,12 @@ onUnmounted(async () => {
 
   &-wrapper {
     width: 70%;
+    background-color: var(--vt-c-bg-soft);
     box-shadow: var(--vt-shadow-2);
     margin: 0 auto;
     padding: 2rem;
     border-radius: 8px;
-    border: 4px solid var(--vt-c-blue);
+    border: 4px solid var(--vt-c-brand);
 
     h1 {
       margin-bottom: 1.4rem;
@@ -301,7 +302,7 @@ onUnmounted(async () => {
   margin-top: 1.2rem;
 
   .action {
-    color: var(--vt-c-blue);
+    color: var(--vt-c-brand);
     cursor: pointer;
   }
 }

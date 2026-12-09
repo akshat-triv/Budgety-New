@@ -95,7 +95,8 @@ function onSelect(item: string) {
     left: 0;
     border-radius: 0.4rem;
     z-index: 10;
-    border: 1px solid var(--vt-c-divider-light);
+    border: 1px solid var(--vt-c-divider);
+    box-shadow: var(--vt-shadow-2);
     overflow: auto;
     max-height: 16rem;
 

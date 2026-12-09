@@ -193,7 +193,8 @@ h2 {
   &-box {
     width: 48rem;
     z-index: 10;
-    background-color: var(--vt-c-bg);
+    background-color: var(--vt-c-bg-soft);
+    border: 1px solid var(--vt-c-divider);
     border-radius: 8px;
     box-shadow: var(--vt-shadow-4);
     padding: 1.2rem 2rem;

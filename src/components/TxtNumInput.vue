@@ -51,7 +51,7 @@ function updateValue(value: string) {
   width: 100%;
   padding: 1.2rem 1rem;
   color: var(--vt-c-text-1);
-  background: var(--vt-c-bg-soft);
+  background: var(--vt-c-bg-mute);
   border-radius: 4px;
   position: relative;
   flex: 1;

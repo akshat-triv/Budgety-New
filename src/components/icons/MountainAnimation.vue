@@ -1,8 +1,15 @@
+<script setup lang="ts">
+import { useDark } from '@vueuse/core';
+
+const isDark = useDark();
+</script>
+
 <template>
   <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 40 800 560"
-    class="w-2/3 mx-auto lg:mx-0 lg:w-5/12 lg:-mt-8 text-light-elevatedSurface dark:text-dark-elevatedSurface"
+    class="mountain-animation"
+    :class="{ 'is-dark': isDark }"
   >
     <path fill="currentColor" d="M0 0h800v600H0z"></path>
     <radialGradient
@@ -13,12 +20,12 @@
       gradientTransform="matrix(.4478 0 0 -.4741 2418.3528 514.716)"
       gradientUnits="userSpaceOnUse"
     >
-      <stop offset="0" stop-color="#e0e0e0"></stop>
-      <stop offset=".586" stop-color="#f5f5f5" stop-opacity=".414"></stop>
-      <stop offset="1" stop-color="#fff" stop-opacity="0"></stop>
+      <stop offset="0" stop-color="var(--illust-mid)"></stop>
+      <stop offset=".586" stop-color="var(--illust-hi)" stop-opacity=".414"></stop>
+      <stop offset="1" stop-color="var(--illust-hi)" stop-opacity="0"></stop>
     </radialGradient>
     <circle cx="564" cy="164" r="100" fill="url(#a)"></circle>
-    <circle cx="564" cy="164" r="29" fill="#fefefe"></circle>
+    <circle cx="564" cy="164" r="29" fill="var(--illust-sun)"></circle>
     <linearGradient
       id="b"
       x1="355.389"
@@ -28,8 +35,8 @@
       gradientTransform="matrix(1 0 0 -1 0 600)"
       gradientUnits="userSpaceOnUse"
     >
-      <stop offset="0" stop-color="#fff" stop-opacity="0"></stop>
-      <stop offset="1" stop-color="#fafafa"></stop>
+      <stop offset="0" stop-color="var(--illust-hi)" stop-opacity="0"></stop>
+      <stop offset="1" stop-color="var(--illust-hi)"></stop>
     </linearGradient>
     <path
       fill="url(#b)"
@@ -44,8 +51,8 @@
       gradientTransform="matrix(1 0 0 -1 0 600)"
       gradientUnits="userSpaceOnUse"
     >
-      <stop offset="0" stop-color="#fff" stop-opacity="0"></stop>
-      <stop offset="1" stop-color="#f5f5f5"></stop>
+      <stop offset="0" stop-color="var(--illust-hi)" stop-opacity="0"></stop>
+      <stop offset="1" stop-color="var(--illust-hi)"></stop>
     </linearGradient>
     <path
       fill="url(#c)"
@@ -60,8 +67,8 @@
       gradientTransform="matrix(1 0 0 -1 0 600)"
       gradientUnits="userSpaceOnUse"
     >
-      <stop offset="0" stop-color="#fff"></stop>
-      <stop offset="1" stop-color="#f5f5f5"></stop>
+      <stop offset="0" stop-color="var(--illust-hi)"></stop>
+      <stop offset="1" stop-color="var(--illust-hi)"></stop>
     </linearGradient>
     <path
       fill="url(#d)"
@@ -76,10 +83,10 @@
       gradientTransform="matrix(1 0 0 -1 0 600)"
       gradientUnits="userSpaceOnUse"
     >
-      <stop offset="0" stop-color="#fff" stop-opacity="0"></stop>
-      <stop offset=".349" stop-color="#fafafa" stop-opacity=".349"></stop>
-      <stop offset=".774" stop-color="#ebebeb" stop-opacity=".774"></stop>
-      <stop offset="1" stop-color="#e0e0e0"></stop>
+      <stop offset="0" stop-color="var(--illust-hi)" stop-opacity="0"></stop>
+      <stop offset=".349" stop-color="var(--illust-hi)" stop-opacity=".349"></stop>
+      <stop offset=".774" stop-color="var(--illust-mid)" stop-opacity=".774"></stop>
+      <stop offset="1" stop-color="var(--illust-mid)"></stop>
     </linearGradient>
     <path
       fill="url(#e)"
@@ -95,8 +102,8 @@
         gradientTransform="matrix(1 0 0 -1 0 600)"
         gradientUnits="userSpaceOnUse"
       >
-        <stop offset="0" stop-color="#fff" stop-opacity="0"></stop>
-        <stop offset="1" stop-color="#fafafa"></stop>
+        <stop offset="0" stop-color="var(--illust-hi)" stop-opacity="0"></stop>
+        <stop offset="1" stop-color="var(--illust-hi)"></stop>
       </linearGradient>
       <path
         fill="url(#f)"
@@ -111,9 +118,9 @@
         gradientTransform="matrix(1 0 0 -1 0 600)"
         gradientUnits="userSpaceOnUse"
       >
-        <stop offset="0" stop-color="#fff" stop-opacity="0"></stop>
-        <stop offset=".351" stop-color="#f9f9f9" stop-opacity=".351"></stop>
-        <stop offset="1" stop-color="#f5f5f5"></stop>
+        <stop offset="0" stop-color="var(--illust-hi)" stop-opacity="0"></stop>
+        <stop offset=".351" stop-color="var(--illust-hi)" stop-opacity=".351"></stop>
+        <stop offset="1" stop-color="var(--illust-hi)"></stop>
       </linearGradient>
       <path
         fill="url(#g)"
@@ -130,9 +137,9 @@
         gradientTransform="matrix(1 0 0 -1 0 600)"
         gradientUnits="userSpaceOnUse"
       >
-        <stop offset="0" stop-color="#fff" stop-opacity="0"></stop>
-        <stop offset=".843" stop-color="#f7f7f7" stop-opacity=".843"></stop>
-        <stop offset="1" stop-color="#f5f5f5"></stop>
+        <stop offset="0" stop-color="var(--illust-hi)" stop-opacity="0"></stop>
+        <stop offset=".843" stop-color="var(--illust-hi)" stop-opacity=".843"></stop>
+        <stop offset="1" stop-color="var(--illust-hi)"></stop>
       </linearGradient>
       <path
         fill="url(#h)"
@@ -147,19 +154,19 @@
         gradientTransform="matrix(1 0 0 -1 0 600)"
         gradientUnits="userSpaceOnUse"
       >
-        <stop offset="0" stop-color="#fff" stop-opacity="0"></stop>
-        <stop offset=".002" stop-color="#fff" stop-opacity=".002"></stop>
-        <stop offset=".613" stop-color="#e8e8e8" stop-opacity=".613"></stop>
-        <stop offset="1" stop-color="#e0e0e0"></stop>
+        <stop offset="0" stop-color="var(--illust-hi)" stop-opacity="0"></stop>
+        <stop offset=".002" stop-color="var(--illust-hi)" stop-opacity=".002"></stop>
+        <stop offset=".613" stop-color="var(--illust-mid)" stop-opacity=".613"></stop>
+        <stop offset="1" stop-color="var(--illust-mid)"></stop>
       </linearGradient>
       <path
         fill="url(#i)"
         d="M663.833 469.857H604l-73.91-81.667h-9.757l-22.882-27.817 8.137-4.364 66.284-45.695 18.901-38.284.01.01 22.723 41.875v.01l.01.01-1.575 26.707-.01.129 25.542 29.554 11.778 13.621 11.888 76.905z"
       ></path>
     </g>
-    <g>
+    <g class="front-mountain">
       <path
-        fill="#fafafa"
+        fill="var(--illust-front)"
         d="M604 469.857H289.138l-7.82-55.042-15.909-26.625 40.299 21.414 11.744-14.233 14.047-42.939 18.413-4.991 43.052-41.438 52.724 6.891 26.332 16.564 48.313 58.732h9.757z"
       ></path>
       <linearGradient
@@ -171,8 +178,8 @@
         gradientTransform="matrix(1 0 0 -1 0 600)"
         gradientUnits="userSpaceOnUse"
       >
-        <stop offset="0" stop-color="#fff" stop-opacity="0"></stop>
-        <stop offset="1" stop-color="#bdbdbd"></stop>
+        <stop offset="0" stop-color="var(--illust-hi)" stop-opacity="0"></stop>
+        <stop offset="1" stop-color="var(--illust-lo)"></stop>
       </linearGradient>
       <path
         fill="url(#j)"
@@ -187,11 +194,11 @@
         gradientTransform="matrix(1 0 0 -1 0 600)"
         gradientUnits="userSpaceOnUse"
       >
-        <stop offset="0" stop-color="#fff" stop-opacity="0"></stop>
-        <stop offset=".072" stop-color="#f8f8f8" stop-opacity=".072"></stop>
-        <stop offset=".279" stop-color="#eaeaea" stop-opacity=".279"></stop>
-        <stop offset=".536" stop-color="#e2e2e2" stop-opacity=".536"></stop>
-        <stop offset="1" stop-color="#e0e0e0"></stop>
+        <stop offset="0" stop-color="var(--illust-hi)" stop-opacity="0"></stop>
+        <stop offset=".072" stop-color="var(--illust-hi)" stop-opacity=".072"></stop>
+        <stop offset=".279" stop-color="var(--illust-mid)" stop-opacity=".279"></stop>
+        <stop offset=".536" stop-color="var(--illust-mid)" stop-opacity=".536"></stop>
+        <stop offset="1" stop-color="var(--illust-mid)"></stop>
       </linearGradient>
       <path
         fill="url(#k)"
@@ -206,13 +213,13 @@
         gradientTransform="matrix(1 0 0 -1 0 600)"
         gradientUnits="userSpaceOnUse"
       >
-        <stop offset="0" stop-color="#fff" stop-opacity="0"></stop>
-        <stop offset=".147" stop-color="#dadada" stop-opacity=".147"></stop>
-        <stop offset=".317" stop-color="#b6b6b6" stop-opacity=".317"></stop>
-        <stop offset=".489" stop-color="#999" stop-opacity=".489"></stop>
-        <stop offset=".66" stop-color="#858585" stop-opacity=".66"></stop>
-        <stop offset=".83" stop-color="#797979" stop-opacity=".83"></stop>
-        <stop offset="1" stop-color="#757575"></stop>
+        <stop offset="0" stop-color="var(--illust-hi)" stop-opacity="0"></stop>
+        <stop offset=".147" stop-color="var(--illust-mid)" stop-opacity=".147"></stop>
+        <stop offset=".317" stop-color="var(--illust-lo)" stop-opacity=".317"></stop>
+        <stop offset=".489" stop-color="var(--illust-deep)" stop-opacity=".489"></stop>
+        <stop offset=".66" stop-color="var(--illust-deep)" stop-opacity=".66"></stop>
+        <stop offset=".83" stop-color="var(--illust-deep)" stop-opacity=".83"></stop>
+        <stop offset="1" stop-color="var(--illust-deep)"></stop>
       </linearGradient>
       <path
         fill="url(#l)"
@@ -313,6 +320,24 @@
 </template>
 
 <style lang="scss" scoped>
+.mountain-animation {
+  --illust-hi: #f5f5f5;
+  --illust-mid: #e0e0e0;
+  --illust-lo: #bdbdbd;
+  --illust-deep: #757575;
+  --illust-front: #fafafa;
+  --illust-sun: #fefefe;
+
+  &.is-dark {
+    --illust-hi: #4a5568;
+    --illust-mid: #364050;
+    --illust-lo: #2c3544;
+    --illust-deep: #232b38;
+    --illust-front: #3a4454;
+    --illust-sun: #dce3ea;
+  }
+}
+
 .human {
   animation: float 3s ease-in-out infinite;
 }
@@ -328,7 +353,9 @@
     transform: translateY(-10px) translateX(-10px);
   }
 }
+
 .circles {
+  /* Exact page bg — seamless fog cutout against the screen */
   fill: var(--vt-c-bg);
 }
 </style>

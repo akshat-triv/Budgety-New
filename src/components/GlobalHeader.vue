@@ -2,9 +2,11 @@
 import { computed, ref } from 'vue';
 import SettingsIcon from './icons/SettingsIcon.vue';
 import LogoutIcon from './icons/logoutIcon.vue';
-import { onClickOutside } from '@vueuse/core';
+import { onClickOutside, useDark, useToggle } from '@vueuse/core';
 import VisibilityOffIcon from './icons/VisibilityOffIcon.vue';
 import VisibilityOnIcon from './icons/VisibilityOnIcon.vue';
+import SunIcon from './icons/SunIcon.vue';
+import MoonIcon from './icons/MoonIcon.vue';
 
 const props = defineProps<{
   currentBalance: number;
@@ -23,6 +25,9 @@ const userProfileDetails = ref<HTMLElement | null>(null);
 
 const showUserProfileOptions = ref(false);
 const showBalanceDetails = ref(false);
+
+const isDark = useDark();
+const toggleDark = useToggle(isDark);
 
 const currentBalanceFormatted = computed(() => {
   if (!showBalanceDetails.value) {
@@ -113,6 +118,19 @@ onClickOutside(userProfileDetails, () => {
           Update Profile Details
         </div>
         <span class="divider"></span>
+        <div class="appearance-wrapper" @click.stop="toggleDark()">
+          <span>Appearance</span>
+          <button
+            type="button"
+            class="appearance-toggle"
+            :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
+            :title="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
+          >
+            <SunIcon v-if="isDark" class="appearance-icon" title="Sun" />
+            <MoonIcon v-else class="appearance-icon" title="Moon" />
+          </button>
+        </div>
+        <span class="divider"></span>
         <div class="logout-button-wrapper" @click="emit('logout')">
           <LogoutIcon class="icon" title="Logout Icon" />
           Logout
@@ -142,6 +160,7 @@ onClickOutside(userProfileDetails, () => {
 }
 
 .update-details-wrapper,
+.appearance-wrapper,
 .logout-button-wrapper {
   display: flex;
   align-items: center;
@@ -160,15 +179,41 @@ onClickOutside(userProfileDetails, () => {
   }
 }
 
+.appearance-wrapper {
+  justify-content: space-between;
+
+  .appearance-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--vt-c-divider);
+    background-color: var(--vt-c-bg-mute);
+    color: var(--vt-c-text-1);
+    border-radius: 4px;
+    padding: 0.4rem;
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--vt-c-brand);
+      color: var(--vt-c-brand-highlight);
+    }
+  }
+
+  .appearance-icon {
+    width: 2rem;
+    height: 2rem;
+  }
+}
+
 .logout-button-wrapper {
-  border: 1px solid var(--vt-c-divider-light);
+  border: 1px solid var(--vt-c-divider);
   padding: 0.8rem 1.2rem;
   border-radius: 4px;
   width: 60%;
   margin: 1.2rem auto 0;
 
   &:hover {
-    background-color: var(--vt-c-bg-soft);
+    background-color: var(--vt-c-bg-mute);
   }
 }
 
@@ -179,12 +224,13 @@ onClickOutside(userProfileDetails, () => {
   position: absolute;
   bottom: -2rem;
   right: 0.4rem;
-  background-color: var(--vt-c-bg);
+  background-color: var(--vt-c-bg-soft);
+  border: 1px solid var(--vt-c-divider);
   transform: translateY(100%);
   padding: 1.2rem 1.6rem;
   border-radius: 8px;
   z-index: 10;
-  box-shadow: var(--vt-shadow-2);
+  box-shadow: var(--vt-shadow-3);
 
   &::before {
     content: '';
@@ -193,7 +239,8 @@ onClickOutside(userProfileDetails, () => {
     right: 1.6rem;
     border-left: 0.8rem solid transparent;
     border-right: 0.8rem solid transparent;
-    border-bottom: 0.8rem solid var(--vt-c-bg);
+    border-bottom: 0.8rem solid var(--vt-c-bg-soft);
+    filter: drop-shadow(0 -1px 0 var(--vt-c-divider));
   }
 
   h2 {
@@ -211,7 +258,7 @@ onClickOutside(userProfileDetails, () => {
   .divider {
     width: 100%;
     height: 1px;
-    background-color: var(--vt-c-divider-light);
+    background-color: var(--vt-c-divider);
     margin: 0.4rem 0;
   }
 }
@@ -221,7 +268,7 @@ onClickOutside(userProfileDetails, () => {
   height: 3.6rem;
   border-radius: 50%;
   background-color: var(--vt-c-brand);
-  color: white;
+  color: var(--vt-c-brand-contrast);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -239,7 +286,7 @@ onClickOutside(userProfileDetails, () => {
   height: 6rem;
   display: flex;
   align-items: center;
-  border-bottom: 1px solid var(--vt-c-divider-light);
+  border-bottom: 1px solid var(--vt-c-divider);
   margin-bottom: 3.2rem;
 }
 
@@ -249,15 +296,18 @@ onClickOutside(userProfileDetails, () => {
   padding: 0.4rem 1rem;
 
   &.current {
-    background-color: var(--vt-c-blue-lighter);
+    color: var(--vt-c-info);
+    background-color: var(--vt-c-info-muted);
   }
 
   &.savings {
-    background-color: var(--vt-c-green-lighter);
+    color: var(--vt-c-brand);
+    background-color: var(--vt-c-brand-muted);
   }
 
   &.investments {
-    background-color: var(--vt-c-yellow);
+    color: var(--vt-c-warning);
+    background-color: var(--vt-c-warning-muted);
   }
 
   &-wrapper {

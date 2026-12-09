@@ -9,7 +9,8 @@ import {
   CategoryScale,
   LinearScale,
 } from 'chart.js';
-import { computed } from 'vue';
+import { useDark } from '@vueuse/core';
+import { computed, nextTick, ref, watch } from 'vue';
 
 ChartJS.register(
   Title,
@@ -27,6 +28,21 @@ type BarGraphProps = {
 };
 
 const props = defineProps<BarGraphProps>();
+
+const isDark = useDark();
+const chartTextColor = ref('#6b7380');
+const chartGridColor = ref('#d4dae3');
+
+const syncChartTheme = async () => {
+  await nextTick();
+  const styles = getComputedStyle(document.documentElement);
+  chartTextColor.value =
+    styles.getPropertyValue('--vt-c-text-2').trim() || '#6b7380';
+  chartGridColor.value =
+    styles.getPropertyValue('--vt-c-divider').trim() || '#d4dae3';
+};
+
+watch(isDark, syncChartTheme, { immediate: true });
 
 const chartData = computed(() => {
   const datasets = [];
@@ -68,15 +84,40 @@ const chartData = computed(() => {
     datasets,
   };
 });
-const chartOptions = {
+
+const chartOptions = computed(() => ({
   responsive: false,
   maintainAspectRatio: true,
-};
+  plugins: {
+    legend: {
+      labels: {
+        color: chartTextColor.value,
+      },
+    },
+  },
+  scales: {
+    x: {
+      ticks: { color: chartTextColor.value },
+      grid: { color: chartGridColor.value },
+      border: { color: chartGridColor.value },
+    },
+    y: {
+      ticks: { color: chartTextColor.value },
+      grid: { color: chartGridColor.value },
+      border: { color: chartGridColor.value },
+    },
+  },
+}));
 </script>
 
 <template>
   <div class="chart-wrapper">
-    <Bar id="my-chart-id" :options="chartOptions" :data="chartData" />
+    <Bar
+      id="my-chart-id"
+      :options="chartOptions"
+      :data="chartData"
+      :key="`${chartTextColor}-${chartGridColor}`"
+    />
     <span v-if="!props.data.length" class="no-data-message">
       No data available
     </span>

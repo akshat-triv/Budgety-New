@@ -62,7 +62,8 @@ const getNotificationIcon = (type: NotificationTypes) => {
   &-card {
     position: relative;
     width: 38rem;
-    background: var(--vt-c-bg);
+    background: var(--vt-c-bg-soft);
+    border: 1px solid var(--vt-c-divider);
     box-shadow: var(--vt-shadow-3);
     padding: 1.2rem 1.4rem;
     border-radius: 4px;
@@ -80,24 +81,28 @@ const getNotificationIcon = (type: NotificationTypes) => {
     }
 
     &.success {
-      background-color: var(--vt-c-green-opacity-7);
+      background-color: var(--vt-c-success-muted);
+      border-color: var(--vt-c-success);
     }
 
     &.error {
-      background-color: var(--vt-c-red-dark-opacity-7);
+      background-color: var(--vt-c-danger-muted);
+      border-color: var(--vt-c-danger);
     }
 
     &.info {
-      background-color: var(--vt-c-blue-opacity-7);
+      background-color: var(--vt-c-info-muted);
+      border-color: var(--vt-c-info);
     }
 
     &.warning {
-      background-color: var(--vt-c-yellow-light);
+      background-color: var(--vt-c-warning-muted);
+      border-color: var(--vt-c-warning);
     }
 
     &-text {
       font-size: 1.4rem;
-      color: var(--color-text);
+      color: var(--vt-c-text-1);
       flex: 0 0 84%;
       line-height: 2rem;
       margin-right: auto;

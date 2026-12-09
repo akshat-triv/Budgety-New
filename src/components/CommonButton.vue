@@ -30,7 +30,7 @@ const props = withDefaults(defineProps<buttonProps>(), {
   outline: none;
   border: none;
   background: var(--vt-c-brand);
-  color: var(--vt-c-white);
+  color: var(--vt-c-brand-contrast);
   font-size: 1.4rem;
   padding: 1.2rem 1rem;
   border-radius: 0.4rem;
@@ -51,7 +51,7 @@ const props = withDefaults(defineProps<buttonProps>(), {
   height: 2rem;
   border-radius: 100%;
   border: 2px solid transparent;
-  border-right: 2px solid var(--vt-c-bg-soft);
+  border-right: 2px solid var(--vt-c-brand-contrast);
   margin-right: 1.2rem;
   animation: spin 0.3s linear infinite;
   display: block;

@@ -349,8 +349,8 @@ async function signoutUser() {
   }
 }
 .transaction-divider {
-  height: 2px;
-  background-color: var(--vt-c-bg-soft);
+  height: 1px;
+  background-color: var(--vt-c-divider);
   width: 100%;
   position: relative;
   margin: 3.2rem 0 2.2rem;
@@ -364,7 +364,7 @@ async function signoutUser() {
     transform: translate(-50%, -50%);
     background: var(--vt-c-bg);
     color: var(--vt-c-text-2);
-    padding: 0.4rem 0;
+    padding: 0.4rem 1.2rem;
   }
 }
 

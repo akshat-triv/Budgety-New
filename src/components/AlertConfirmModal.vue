@@ -121,7 +121,8 @@ onUnmounted(async () => {
 .alert-box {
   width: 60rem;
   z-index: 10;
-  background-color: var(--vt-c-bg);
+  background-color: var(--vt-c-bg-soft);
+  border: 1px solid var(--vt-c-divider);
   border-radius: 4px;
   box-shadow: var(--vt-shadow-4);
   padding: 1rem 0;

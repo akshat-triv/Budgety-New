@@ -88,7 +88,7 @@ function clearInput(e: KeyboardEvent) {
   outline: none;
   padding: 1.2rem 1rem;
   color: var(--vt-c-text-1);
-  background: var(--vt-c-bg-soft);
+  background: var(--vt-c-bg-mute);
   border-radius: 4px;
   font-size: 1.4rem;
 
