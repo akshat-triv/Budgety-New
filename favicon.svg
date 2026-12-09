@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Wealth Tracker">
+  <defs>
+    <style><![CDATA[
+      @font-face {
+        font-family: 'Sacramento';
+        font-style: normal;
+        font-weight: 400;
+        src: url('data:font/woff2;base64,d09GMgABAAAAAAQYAA0AAAAABvwAAAPJAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAG1wcGAZgAEQREAqEAINdCwoAATYCJAMQBCAFhEAHIBvuBcjEgPeyn2SzDJrKKYl0SxxALI4PwNchR6dqYsFG4L3Ol++8v077UOfGx3aDBqS4qLU9qMoF1WqYW4/NX7ilYkH0NRAANHCCP4hecVQ/VKDQev8Hsqdt+FBgJwUKZF1UgQSPJCDAqtFkKRAgJ0QuOC41sLroccuHq2VkE7EMcoC8RC4QsWiRJN6jXSdFQq7sDUwLeHWUa/IcUooyMpEMAWOVQx9uAcohKl7FsPJ0ihxRcKkIyiwKWY0WScHCpBCMqqQBGBuFsZK0apG+lpZIizDvkGSENiFJbgTuikWgyyuXAPyGhSmDsxSIdEZJaidO26dhME03dLPZrL/+mF5oPG6/kV64H9MsVh3T6Z7pNAsMykVMN77sxiw4QEw/SLNbT169SC88f3i7I7tw/yijeobQbNNhmr5pwaVgesuRcRjZplPNmgUPrhyxu7bAG8aZo8TatXbPHTqmw7Tr9MKHV41uVWsPnlhfvk1//Dy98KnRSEw3hGheuN9y9ebjxxNq2Xtwo/XavdX/dujSPc2CBxeuRMh+5kv5D3SC6XyneZ7Tvfu8iv997Fb4IMTJLT02tti/dN1aW9MsTunpKbqnBGc/zPDyyuiryd/u9X6WC1Etb6E7l3fwpTxfyo9bedBvn51t9sZfwyS+9K8pjinB61w3mq1OGvOePzMzR9nSelNtRTbnBMlXhhP4xtLNsjOwLC882i29ZdM8n8bEIM+HO6yzAvLseoWME8j4XsVnmtCTIsTxZmUxcR/9LK2uOueEMAc5rYlpNK/Z5c7kPTtj727rmMU0RiSxZZxJJc8FB8hWWzyYnuxqfsR8OpHrT5tmc0xWebeLI38wDACAF3sbJkj9a5pM4v9Xqd/S9EMpKntxIXbC59UfbrHxyiEA6oHV8FdwITvu8+rPDBv/6sCwkSL+A4gbXesXn1fLTsPp4nIU/oQSEuQokrtShfYXNk6prdObDSNggTuMBIdzTIZMDA9Sl5kcdqhmCrgj/FsO4QA6MQqjMIhYBCEII9BiGF0YxCgxAzHyWS8CMYBhdCAIRchEPsogIqdE9KEN/RiFAQSgVFZ1YDR6IWIYlQ0Om24aQD8EhCAQwaPNKRjBKHShA30QV7+shTdSUIQMlCMHPoiF4B5OzRaKYIQgNFBbsDUNAxjEeBbsYJwswBta+DhQBbRgPASkAigmqefCAaRsd2HEeWksRtADBdIb5xQIBKOEBnaHRWRUsnCTQiC0GBDpA/+fmYIujEInBD4cuYfqGLShFSwyEwIKKuR0FuBKTq4/qbkgzYYFhg==') format('woff2');
+      }
+    ]]></style>
+  </defs>
+  <text
+    x="32"
+    y="52"
+    text-anchor="middle"
+    font-family="Sacramento, cursive"
+    font-size="64"
+    fill="#ffffff"
+  >wt</text>
+</svg>
