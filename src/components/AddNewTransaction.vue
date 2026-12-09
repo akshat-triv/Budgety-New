@@ -17,6 +17,10 @@ import { useAppStore } from '@/stores/app';
 const alphabet = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const nanoid = customAlphabet(alphabet, 13);
 
+const props = defineProps<{
+  stacked?: boolean;
+}>();
+
 const transactionStore = useTransactionStore();
 const appStore = useAppStore();
 const userStore = useUserStore();
@@ -105,7 +109,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="add-new-transaction">
+  <div class="add-new-transaction" :class="{ stacked: props.stacked }">
     <select-input
       :id="'transaction-type'"
       v-model="newTransaction.type"
@@ -198,6 +202,25 @@ onMounted(() => {
     &:last-child {
       flex: 1;
       margin-left: 1.2rem;
+    }
+  }
+
+  &.stacked {
+    flex-direction: column;
+    align-items: stretch;
+
+    & > *:not(:last-child) {
+      margin-right: 0;
+      margin-bottom: 1.6rem;
+    }
+
+    & > * {
+      flex: none;
+      width: 100%;
+
+      &:last-child {
+        margin-left: 0;
+      }
     }
   }
 }

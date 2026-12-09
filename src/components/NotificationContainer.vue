@@ -52,16 +52,25 @@ const getNotificationIcon = (type: NotificationTypes) => {
     position: absolute;
     bottom: 2rem;
     right: 2rem;
+    left: auto;
     display: flex;
     align-items: center;
     flex-direction: column;
     background: transparent;
     z-index: 10;
+
+    @media screen and (max-width: 768px) {
+      left: 1rem;
+      right: 1rem;
+      bottom: 1rem;
+      width: auto;
+    }
   }
 
   &-card {
     position: relative;
     width: 38rem;
+    max-width: calc(100vw - 2rem);
     background: var(--vt-c-bg-soft);
     border: 1px solid var(--vt-c-divider);
     box-shadow: var(--vt-shadow-3);
@@ -72,8 +81,8 @@ const getNotificationIcon = (type: NotificationTypes) => {
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
 
-    @media screen and (max-width: 400px) {
-      width: 30rem;
+    @media screen and (max-width: 768px) {
+      width: auto;
     }
 
     &:not(:last-child) {

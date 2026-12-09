@@ -101,11 +101,28 @@ const toDate = computed({
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 0.8rem;
     }
   }
 
   & > *:not(:last-child) {
     margin-right: 0.8rem;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .common-chart {
+    &-controller {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+
+      .date-input-wrapper {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+      }
+    }
   }
 }
 </style>

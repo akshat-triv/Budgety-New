@@ -4,8 +4,10 @@ import PieChart from '@/components/PieChart.vue';
 import GlobalHeader from '@/components/GlobalHeader.vue';
 import BarGraph from '@/components/BarGraph.vue';
 import AddNewTransaction from '@/components/AddNewTransaction.vue';
+import AddNewTransactionModal from '@/components/AddNewTransactionModal.vue';
 import AlertConfirmModal from '@/components/AlertConfirmModal.vue';
 import UpdateUserDetails from '@/components/UpdateUserDetails.vue';
+import CommonButton from '@/components/CommonButton.vue';
 
 import { reactive, computed, ref, watch } from 'vue';
 
@@ -33,6 +35,7 @@ const user = computed(() => userStore.user);
 const confirm = ref<InstanceType<typeof AlertConfirmModal> | null>(null);
 
 const updateUserDetailsModalActive = ref(false);
+const addTransactionModalActive = ref(false);
 
 async function deleteTransaction(transactionId: string) {
   const res = await confirm.value?.openModal(
@@ -231,8 +234,14 @@ async function signoutUser() {
       @update-profile="updateUserDetailsModalActive = true"
     />
     <div class="dashboard-view-body">
+      <div class="add-transaction-cta">
+        <common-button
+          :button-text="'Add Transaction'"
+          @click="addTransactionModalActive = true"
+        />
+      </div>
       <div class="transactions-view">
-        <add-new-transaction />
+        <add-new-transaction class="add-new-transaction-inline" />
         <div class="transaction-divider">
           <span class="text">Transactions</span>
         </div>
@@ -302,6 +311,12 @@ async function signoutUser() {
       @close-modal="updateUserDetailsModalActive = false"
     />
   </teleport>
+  <teleport to="#app">
+    <add-new-transaction-modal
+      :modal-active="addTransactionModalActive"
+      @close-modal="addTransactionModalActive = false"
+    />
+  </teleport>
 </template>
 
 <style lang="scss" scoped>
@@ -318,6 +333,10 @@ async function signoutUser() {
     flex: 1;
     overflow: hidden;
   }
+}
+
+.add-transaction-cta {
+  display: none;
 }
 
 .transactions-wrapper {
@@ -373,5 +392,58 @@ async function signoutUser() {
   flex-direction: column;
   width: calc(75% - 1rem);
   margin-right: 1rem;
+}
+
+@media screen and (max-width: 768px) {
+  .dashboard-view {
+    overflow: hidden;
+
+    &-body {
+      flex-direction: column;
+      overflow-y: auto;
+      padding: 0 1.2rem 2rem;
+      gap: 1.6rem;
+    }
+  }
+
+  .add-transaction-cta {
+    display: block;
+    order: 1;
+    width: 100%;
+
+    :deep(.common-button) {
+      width: 100%;
+    }
+  }
+
+  .analytics-view {
+    order: 2;
+    width: 100%;
+    padding: 0;
+    overflow: visible;
+    flex: none;
+  }
+
+  .transactions-view {
+    order: 3;
+    width: 100%;
+    margin-right: 0;
+    flex: none;
+    min-height: 40rem;
+
+    .add-new-transaction-inline {
+      display: none;
+    }
+
+    .transaction-divider {
+      margin-top: 0.8rem;
+    }
+  }
+
+  .transactions-wrapper {
+    max-height: 48rem;
+    padding: 1rem 0;
+    flex: none;
+  }
 }
 </style>

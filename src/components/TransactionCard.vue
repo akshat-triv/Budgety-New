@@ -76,7 +76,7 @@ const formattedDate = computed(() => {
 
 <template>
   <div class="transaction-card">
-    <div class="transaction-card-items-wrapper">
+    <div class="transaction-card-main">
       <div class="transaction-card-icon-wrapper">
         <template v-if="TransactionIcon">
           <component
@@ -91,22 +91,24 @@ const formattedDate = computed(() => {
         <span>{{ props.tag }}</span>
       </div>
     </div>
-    <div class="transaction-card-text-wrapper">
-      <span> {{ formattedDate }} </span>
+    <div class="transaction-card-date transaction-card-text-wrapper">
+      <span>{{ formattedDate }}</span>
     </div>
-    <div class="transaction-card-text-wrapper">
-      <h4>{{ formattedAmount }}</h4>
+    <div class="transaction-card-meta">
+      <div class="transaction-card-amount transaction-card-text-wrapper">
+        <h4>{{ formattedAmount }}</h4>
+      </div>
+      <div
+        class="transaction-card-type"
+        :class="{
+          debited: props.type === 'Debited',
+          credited: props.type === 'Credited',
+        }"
+      >
+        <span>{{ props.type }}</span>
+      </div>
     </div>
-    <div
-      class="transaction-card-type"
-      :class="{
-        debited: props.type === 'Debited',
-        credited: props.type === 'Credited',
-      }"
-    >
-      <span> {{ props.type }} </span>
-    </div>
-    <div class="transaction-card-items-wrapper">
+    <div class="transaction-card-delete">
       <div
         class="transaction-card-icon-wrapper secondary"
         @click="emit('delete')"
@@ -124,15 +126,66 @@ const formattedDate = computed(() => {
   border-radius: 0.8rem;
   background-color: var(--vt-c-bg-soft);
   border: 1px solid var(--vt-c-divider);
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 16rem 14rem 12rem 4.8rem;
+  column-gap: 2rem;
   align-items: center;
-  justify-content: space-between;
   box-shadow: var(--vt-shadow-2);
+
+  &-main {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+
+    .transaction-card-icon-wrapper {
+      flex-shrink: 0;
+      margin-right: 2rem;
+    }
+
+    .transaction-card-text-wrapper {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+
+  &-meta {
+    display: contents;
+  }
+
+  &-date {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &-amount {
+    text-align: right;
+    white-space: nowrap;
+
+    h4 {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
+  &-delete {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
 
   &-type {
     color: var(--vt-c-brand-contrast);
     padding: 1.2rem 1.6rem;
     border-radius: 5rem;
+    width: 12rem;
+    box-sizing: border-box;
+    text-align: center;
+    justify-self: stretch;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
 
     &.credited {
       background: var(--vt-c-success);
@@ -160,10 +213,6 @@ const formattedDate = computed(() => {
       height: 4.8rem;
       padding: 1.2rem;
 
-      &:not(:last-child) {
-        margin-right: 2rem;
-      }
-
       &.secondary {
         background: none;
         padding: 1.2rem;
@@ -178,11 +227,6 @@ const formattedDate = computed(() => {
     }
   }
 
-  &-items-wrapper {
-    display: flex;
-    align-items: center;
-  }
-
   &-text-wrapper {
     h3,
     h4 {
@@ -191,7 +235,7 @@ const formattedDate = computed(() => {
 
     h3 {
       font-size: 1.8rem;
-      width: 20rem;
+      width: 100%;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -202,8 +246,77 @@ const formattedDate = computed(() => {
     }
 
     span {
+      display: block;
       color: var(--vt-c-text-2);
       font-size: 1.4rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .transaction-card {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'main date'
+      'meta delete';
+    align-items: center;
+    column-gap: 1.2rem;
+    row-gap: 1.2rem;
+    padding: 1.6rem;
+
+    &-main {
+      grid-area: main;
+      min-width: 0;
+
+      .transaction-card-icon-wrapper {
+        margin-right: 1.2rem;
+        flex-shrink: 0;
+      }
+
+      .transaction-card-text-wrapper {
+        min-width: 0;
+
+        h3 {
+          max-width: none;
+          width: auto;
+        }
+      }
+    }
+
+    &-date {
+      grid-area: date;
+      align-self: start;
+      text-align: right;
+      white-space: nowrap;
+
+      span {
+        font-size: 1.2rem;
+      }
+    }
+
+    &-meta {
+      grid-area: meta;
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    &-type {
+      padding: 0.6rem 1rem;
+      font-size: 1.2rem;
+      width: fit-content;
+    }
+
+    &-delete {
+      grid-area: delete;
+      justify-self: end;
+      align-self: center;
     }
   }
 }

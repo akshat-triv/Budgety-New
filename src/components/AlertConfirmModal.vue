@@ -120,6 +120,7 @@ onUnmounted(async () => {
 <style lang="scss" scoped>
 .alert-box {
   width: 60rem;
+  max-width: calc(100vw - 2rem);
   z-index: 10;
   background-color: var(--vt-c-bg-soft);
   border: 1px solid var(--vt-c-divider);

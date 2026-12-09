@@ -77,13 +77,19 @@ onClickOutside(userProfileDetails, () => {
     <h1>Wealth Tracker</h1>
     <div class="money-tag-wrapper">
       <div class="money-tag current">
-        Current balance: {{ currentBalanceFormatted }}
+        <span class="money-tag-label-full">Current balance:</span>
+        <span class="money-tag-label-short">Current:</span>
+        {{ currentBalanceFormatted }}
       </div>
       <div class="money-tag savings">
-        Savings balance: {{ savingsBalanceFormatted }}
+        <span class="money-tag-label-full">Savings balance:</span>
+        <span class="money-tag-label-short">Savings:</span>
+        {{ savingsBalanceFormatted }}
       </div>
       <div class="money-tag investments">
-        Mutual Funds balance: {{ investmentsBalanceFormatted }}
+        <span class="money-tag-label-full">Mutual Funds balance:</span>
+        <span class="money-tag-label-short">Mutual Funds:</span>
+        {{ investmentsBalanceFormatted }}
       </div>
       <VisibilityOffIcon
         v-if="showBalanceDetails"
@@ -221,6 +227,7 @@ onClickOutside(userProfileDetails, () => {
   display: flex;
   flex-direction: column;
   width: 24rem;
+  max-width: calc(100vw - 2rem);
   position: absolute;
   bottom: -2rem;
   right: 0.4rem;
@@ -288,12 +295,17 @@ onClickOutside(userProfileDetails, () => {
   align-items: center;
   border-bottom: 1px solid var(--vt-c-divider);
   margin-bottom: 3.2rem;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  padding: 0 0.4rem;
 }
 
 .money-tag {
   font-size: 1.4rem;
   border-radius: 2rem;
   padding: 0.4rem 1rem;
+  white-space: nowrap;
+  flex-shrink: 0;
 
   &.current {
     color: var(--vt-c-info);
@@ -310,11 +322,69 @@ onClickOutside(userProfileDetails, () => {
     background-color: var(--vt-c-warning-muted);
   }
 
+  &-label-short {
+    display: none;
+  }
+
   &-wrapper {
     display: flex;
     align-items: center;
     gap: 2rem;
     margin-left: auto;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .global-header {
+    height: auto;
+    min-height: 6rem;
+    padding: 1.2rem 1.2rem 1.6rem;
+    margin-bottom: 1.6rem;
+    row-gap: 1.2rem;
+
+    h1 {
+      font-size: 1.8rem;
+      letter-spacing: 1px;
+    }
+  }
+
+  .money-tag {
+    &-label-full {
+      display: none;
+    }
+
+    &-label-short {
+      display: inline;
+    }
+
+    &-wrapper {
+      order: 3;
+      width: 100%;
+      margin-left: 0;
+      gap: 1rem;
+      overflow-x: auto;
+      flex-wrap: nowrap;
+      padding-bottom: 0.4rem;
+      -webkit-overflow-scrolling: touch;
+    }
+  }
+
+  .user-profile {
+    margin-left: auto;
+  }
+
+  .user-profile-icon {
+    margin-left: 0;
+  }
+
+  .user-profile-details {
+    width: min(24rem, calc(100vw - 2rem));
+    right: 0;
+  }
+
+  .visibility-icon {
+    margin-left: 0.8rem;
+    flex-shrink: 0;
   }
 }
 </style>

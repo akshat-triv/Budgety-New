@@ -306,4 +306,69 @@ onUnmounted(async () => {
     cursor: pointer;
   }
 }
+
+@media screen and (max-width: 768px) {
+  .login-signup {
+    &-screen {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: auto;
+      min-height: 100%;
+      overflow-y: auto;
+      padding: 2.4rem 1.6rem;
+
+      & > * {
+        flex: 0 1 auto;
+        width: 100%;
+        max-width: 42rem;
+        justify-content: center;
+        align-items: center;
+      }
+    }
+
+    &-artwork-wrapper {
+      display: none;
+    }
+
+    &-form-wrapper {
+      width: 100%;
+      max-width: 42rem;
+      margin: 0 auto;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+
+      .hero {
+        font-size: 2.2rem;
+        margin: 0 auto 1.6rem;
+        text-align: center;
+        width: 100%;
+      }
+    }
+
+    &-wrapper {
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.6rem;
+      border-width: 3px;
+
+      h1 {
+        text-align: center;
+        margin-left: auto;
+        margin-right: auto;
+        width: 100%;
+      }
+    }
+  }
+
+  .login-button {
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .form-message {
+    text-align: center;
+  }
+}
 </style>
